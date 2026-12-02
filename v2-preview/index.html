@@ -1,0 +1,312 @@
+<!doctype html>
+
+<html data-theme="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Brasileirão Stats — uma experiência para explorar temporadas, clubes, rankings e história do Campeonato Brasileiro." name="description"/>
+<meta content="#101a2b" id="themeColorMeta" name="theme-color"/>
+<title>Brasileirão Stats — V2 Preview 0.3.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--bg-soft:#101a2b;--panel:#121e30;--panel-2:#18263a;--text:#eaf1fb;--muted:#9aabc3;--line:#27384e;--green:#36d399;--green-2:#16a878;--gold:#f6c453;--blue:#70a9ff;--danger:#f78d8d;--series-1:#36d399;--series-2:#f6c453;--series-3:#70a9ff;--series-4:#e58bb3;--shadow:0 18px 48px rgba(0,0,0,.22);--radius:22px;--max:1200px}
+html[data-theme="light"]{color-scheme:light;--bg:#f3f6fa;--bg-soft:#eaf0f6;--panel:#fff;--panel-2:#f8fbfe;--text:#152337;--muted:#5a6b81;--line:#dce5ee;--green:#14724f;--green-2:#0f704b;--gold:#8b5c0b;--blue:#2863b4;--danger:#a43d3d;--series-1:#14724f;--series-2:#8b5c0b;--series-3:#2863b4;--series-4:#9b4168;--shadow:0 16px 40px rgba(29,50,79,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;transition:background .2s,color .2s}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:calc(100% - 40px);max-width:1200px;margin-left:auto;margin-right:auto}.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:16px;top:16px;z-index:100;background:var(--panel);padding:12px;border-radius:10px}
+.header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px)}.nav-wrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:1.14rem;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--green),#1e9b85);color:#062117;font-weight:900}.brand-text span{color:var(--green)}.nav{display:flex;align-items:center;gap:24px}.nav a{font-size:.9rem;color:var(--muted);font-weight:650;transition:color .16s}.nav a:hover,.nav a.active{color:var(--text)}.nav-actions{display:flex;align-items:center;gap:10px;width:auto;flex:0 0 auto;margin-left:auto}.icon-btn{width:auto;flex:0 0 auto}.icon-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 12px;min-height:42px}.icon-btn:hover,.menu-btn:hover{border-color:var(--green)}.menu-btn{display:none}.btn-primary{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--green);color:#06251a;font-weight:800;padding:12px 16px;border-radius:13px;transition:transform .18s,filter .18s}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 14px;border-radius:13px;font-weight:700}.btn-ghost:hover{border-color:var(--green)}html[data-theme="light"] .btn-primary{color:#fff}
+.hero{position:relative;padding:64px 0 38px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:42px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:800;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 16%,transparent)}h1{font-size:3.6rem;line-height:1.03;letter-spacing:-.06em;margin:18px 0 16px;font-weight:900}h1 .accent{color:var(--green)}.hero-copy{max-width:610px;font-size:1.1rem;color:var(--muted)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:.8rem}.hero-visual{min-height:340px;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,var(--panel),var(--bg-soft));overflow:hidden;box-shadow:var(--shadow)}.pitch{position:absolute;inset:34px 30px;border:1px solid color-mix(in srgb,var(--green) 42%,var(--line));border-radius:18px;opacity:.75}.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--green);opacity:.65}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:110px;height:110px;border:1px solid var(--green);border-radius:50%;transform:translate(-50%,-50%);opacity:.7}.pitch-box{position:absolute;top:22%;bottom:22%;left:0;right:0;border:1px solid color-mix(in srgb,var(--green) 42%,var(--line));width:22%;margin:auto}.pitch-box:before,.pitch-box:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:70%;height:40%;border:1px solid var(--green)}.pitch-box:before{top:-1px}.pitch-box:after{bottom:-1px}.orbit{position:relative;width:165px;height:165px;top:auto;left:auto;transform:none;margin:auto;z-index:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#61e3b3,#16885d 68%,#0d4c3a);box-shadow:0 25px 55px #1cbf8055;display:grid;place-items:center;color:#04241a;font-size:3.5rem;font-weight:950;animation:float 5s ease-in-out infinite}.orbit small{position:absolute;font-size:.65rem;letter-spacing:.14em;bottom:30px;font-weight:900}.hero-chip{position:absolute;background:var(--panel);border:1px solid var(--line);padding:12px 15px;border-radius:15px;box-shadow:var(--shadow);font-size:.8rem}.hero-chip strong{display:block;font-size:1.1rem;color:var(--green)}.chip-top{top:22px;right:18px}.chip-bottom{bottom:22px;left:18px}.spark{position:absolute;width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}.spark.s1{top:20%;left:24%}.spark.s2{bottom:20%;right:24%;animation-delay:.7s}
+.demo-alert{margin:12px 0 30px;padding:12px 15px;border:1px dashed color-mix(in srgb,var(--gold) 65%,var(--line));border-radius:14px;color:var(--muted);background:color-mix(in srgb,var(--gold) 7%,var(--panel));font-size:.82rem;display:flex;align-items:flex-start;gap:10px}.demo-alert b{color:var(--gold)}.section{padding:46px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:2.15rem;line-height:1.15;letter-spacing:-.04em;margin:6px 0 0}.section-head p{margin:8px 0 0;color:var(--muted);max-width:580px}.section-kicker{color:var(--muted);font-size:.8rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:18px;box-shadow:var(--shadow)}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.82rem}.metric-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:color-mix(in srgb,var(--green) 12%,var(--panel));color:var(--green);font-weight:800}.metric-value{font-size:1.75rem;letter-spacing:-.04em;font-weight:850;margin:10px 0 2px}.metric-foot{font-size:.75rem;color:var(--muted)}.metric-foot em{font-style:normal;color:var(--green)}
+.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.panel-title h3{margin:0;font-size:1.05rem}.panel-title small{color:var(--muted)}.chart-box{min-height:230px;display:flex;align-items:center;justify-content:center}.chart-box svg{width:100%;height:auto;max-height:280px}.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--muted)}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}.legend-dot.gold{background:var(--gold)}.legend-dot.blue{background:var(--blue)}.ranking-list{display:grid;gap:10px}.rank-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:10px;border-radius:13px;background:var(--panel-2)}.rank-num{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--bg-soft);font-weight:850;color:var(--muted);font-size:.8rem}.rank-num.top{background:color-mix(in srgb,var(--gold) 17%,var(--panel));color:var(--gold)}.rank-club{font-weight:750;font-size:.88rem}.rank-sub{font-size:.7rem;color:var(--muted)}.rank-points{font-weight:850;color:var(--green)}.table-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.field{background:var(--bg-soft);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;min-height:42px}.search-field{flex:1;min-width:200px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.rank-table{width:100%;border-collapse:collapse;min-width:560px}.rank-table th,.rank-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.83rem}.rank-table th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel-2)}.rank-table tr:last-child td{border-bottom:0}.rank-table tbody tr:hover{background:color-mix(in srgb,var(--green) 5%,var(--panel))}.rank-table .points{font-weight:850;color:var(--green)}.club-badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg-soft);font-size:.7rem;font-weight:900;margin-right:8px;color:var(--green)}.empty{padding:24px;text-align:center;color:var(--muted)}
+.club-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.club-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:17px;transition:transform .18s,border .18s}.club-card:hover{transform:translateY(-3px);border-color:var(--green)}.club-head{display:flex;align-items:center;gap:11px}.club-symbol{width:42px;height:42px;border-radius:13px;background:var(--bg-soft);display:grid;place-items:center;font-weight:900;color:var(--green)}.club-card h3{margin:0;font-size:.93rem}.club-card p{margin:5px 0 0;font-size:.76rem;color:var(--muted)}.club-stat{margin-top:16px;display:flex;align-items:end;justify-content:space-between}.club-stat strong{font-size:1.25rem}.club-stat small{color:var(--muted)}.club-mini{height:6px;background:var(--line);border-radius:8px;margin-top:12px;overflow:hidden}.club-mini span{display:block;height:100%;width:var(--w);background:var(--green);border-radius:8px}
+.history-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.decade{border:1px solid var(--line);border-radius:17px;padding:16px;background:var(--panel);min-height:140px;position:relative;overflow:hidden}.decade:after{content:"";position:absolute;width:70px;height:70px;right:-25px;bottom:-25px;border-radius:50%;background:color-mix(in srgb,var(--green) 10%,transparent)}.decade strong{font-size:1.15rem;color:var(--green)}.decade p{font-size:.76rem;color:var(--muted);margin:8px 0 0}.records{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.record{border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:18px}.record-icon{font-size:1.25rem}.record h3{margin:9px 0 5px;font-size:.9rem}.record p{margin:0;color:var(--muted);font-size:.77rem}.record .demo-value{font-weight:900;font-size:1.25rem;color:var(--gold);margin-top:10px}
+.footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 40px;color:var(--muted);font-size:.8rem}.footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:800;color:var(--text)}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a:hover{color:var(--green)}
+.fade-up{animation:fadeUp .55s both}.delay1{animation-delay:.08s}.delay2{animation-delay:.16s}.delay3{animation-delay:.24s}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes float{0%,100%{translate:0 -5px}50%{translate:0 6px}}@keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@media(max-width:980px){h1{font-size:3rem}.section-head h2{font-size:1.9rem}.nav{gap:14px}.nav a{font-size:.82rem}.hero-grid{gap:24px}.metrics{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.club-grid{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){h1{font-size:2.65rem}.section-head h2{font-size:1.65rem}.nav-wrap{min-height:66px}.menu-btn{display:inline-flex}.nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:12px 5px;border-bottom:1px solid var(--line);font-size:.95rem}.nav a:last-child{border:0}.hero{padding:38px 0 18px}.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:290px}.orbit{width:130px;height:130px;font-size:2.8rem}.orbit small{bottom:23px}.section{padding:30px 0}.section-head{align-items:start;flex-direction:column}.club-grid{grid-template-columns:1fr}.history-grid{grid-template-columns:repeat(2,1fr)}.records{grid-template-columns:1fr}.wrap{width:calc(100% - 28px);max-width:1200px}.hero-copy{font-size:1rem}}
+@media(max-width:420px){.metrics{grid-template-columns:1fr 1fr;gap:9px}.metric{padding:14px}.metric-value{font-size:1.45rem}.hero-actions .btn-primary,.hero-actions .btn-ghost{width:100%;justify-content:center}.history-grid{grid-template-columns:1fr 1fr}.nav-actions{gap:6px}.icon-btn{padding:9px}.brand{font-size:1rem}}
+
+@media(max-width:840px){.nav-wrap{min-height:66px}.menu-btn{display:inline-flex}.nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:12px 5px;border-bottom:1px solid var(--line);font-size:.95rem}.nav a:last-child{border:0}}
+@media(max-width:420px){.metric{min-width:0}.metric-top span:first-child{min-width:0;overflow-wrap:anywhere}.table-tools{display:grid;grid-template-columns:1fr}.table-tools .field{width:100%;min-width:0}.theme-label{display:none}.nav-wrap{gap:10px}.brand{font-size:.9rem;gap:8px}.brand-mark{width:32px;height:32px;border-radius:10px}.nav-actions{gap:4px}.icon-btn,.menu-btn{min-width:40px;padding:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* V2 Preview 0.3.0 — comparador e estados de dados */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.data-status,.history-status{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));background:color-mix(in srgb,var(--gold) 8%,var(--panel));color:var(--gold);padding:8px 11px;border-radius:999px;font-size:.72rem;font-weight:750;line-height:1.3}
+.compare-panel{padding:clamp(14px,2.5vw,24px)}
+.compare-toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.compare-field{display:grid;gap:7px;min-width:0}
+.compare-field label{font-size:.76rem;color:var(--muted);font-weight:750}
+.compare-field select{width:100%;min-width:0;background:var(--bg-soft);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;min-height:44px}
+.compare-field select:disabled{opacity:.55;cursor:not-allowed}
+.compare-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.compare-metric{min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:13px}
+.compare-metric small{display:block;color:var(--muted);font-size:.72rem;line-height:1.4}
+.compare-metric strong{display:block;margin-top:6px;font-size:1.08rem;overflow-wrap:anywhere}
+.compare-metric .club-color{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.compare-chart-wrap{border:1px solid var(--line);border-radius:17px;padding:16px;background:var(--bg-soft)}
+.compare-chart{display:block;width:100%;height:auto;overflow:visible}
+.compare-chart text{font-family:inherit}
+.compare-legend{display:flex;gap:12px 18px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:.78rem}
+.compare-legend span{display:inline-flex;align-items:center;gap:7px}
+.compare-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.compare-table-block{margin-top:22px}
+.compare-table{min-width:440px}
+.compare-table th:not(:first-child),.compare-table td:not(:first-child){text-align:center}
+.compare-table td.position-cell{font-weight:850;color:var(--green)}
+.compare-disclaimer{margin:18px 0 0;padding:13px 15px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--panel));border-radius:0 12px 12px 0;color:var(--muted);font-size:.78rem}
+.compare-disclaimer strong{color:var(--gold)}
+.history-status{margin-top:12px;font-size:.66rem}
+.nav a[href="#comparador"]{white-space:nowrap}
+@media(max-width:980px){.compare-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.data-status{white-space:normal;max-width:100%;border-radius:12px}.compare-toolbar{grid-template-columns:1fr 1fr;gap:9px}.compare-field select{font-size:.82rem;padding:10px 8px}.compare-summary{grid-template-columns:1fr 1fr}.compare-chart-wrap{padding:10px}.compare-chart{min-width:600px}.compare-chart-wrap{overflow-x:auto}.compare-panel{padding:12px}.compare-disclaimer{font-size:.73rem}}
+@media(max-width:360px){.compare-toolbar{grid-template-columns:1fr}.compare-summary{grid-template-columns:1fr 1fr}}
+
+.champions-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.champion-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.champion-card{min-width:0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel-2)}
+.champion-card small{display:block;color:var(--muted);font-size:.72rem}
+.champion-card strong{display:block;margin-top:5px;font-size:.83rem;overflow-wrap:anywhere}
+@media(max-width:720px){.champion-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.champion-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para conteúdo</a>
+<header class="header"><div class="wrap nav-wrap">
+<a aria-label="Brasileirão Stats, início" class="brand" href="#inicio"><span class="brand-mark">BS</span><span class="brand-text">BRASILEIRÃO <span>STATS</span></span></a>
+<nav aria-label="Navegação principal" class="nav" id="mainNav"><a class="active" href="#inicio">Início</a><a href="#rankings">Rankings</a><a href="#comparador">Comparador</a><a href="#clubes">Clubes</a><a href="#historia">História</a><a href="#recordes">Recordes</a></nav>
+<div class="nav-actions"><button aria-label="Alternar tema" class="icon-btn" id="themeToggle" title="Alternar tema" type="button"><span id="themeIcon">☀</span><span class="theme-label">Tema</span></button><button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu" class="menu-btn" id="menuToggle" type="button">☰</button></div>
+</div></header>
+<main id="main">
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+<div class="fade-up"><span class="eyebrow">Dados • história • paixão</span><h1>O futebol brasileiro.<br/><span class="accent">Em números.</span></h1><p class="hero-copy">Explore temporadas, clubes, rankings e momentos que fazem a história do Campeonato Brasileiro.</p><div class="hero-actions"><a class="btn-primary" href="#comparador">Comparar clubes <span aria-hidden="true">↗</span></a><a class="btn-ghost" href="#historia">Viajar pela história <span aria-hidden="true">→</span></a></div><p class="hero-note">⌁ Um projeto de dados para quem vive futebol.</p></div>
+<div aria-label="Ilustração abstrata de um campo de futebol" class="hero-visual fade-up delay2"><div class="pitch"><div class="pitch-box"></div></div><div class="orbit">⚽<small>BRASIL</small></div><div class="hero-chip chip-top"><strong>1959 → hoje</strong>Uma história em construção</div><div class="hero-chip chip-bottom"><strong>Clubes &amp; temporadas</strong>Explore de novos ângulos</div><i class="spark s1"></i><i class="spark s2"></i></div>
+</div></section>
+<div class="wrap"><div class="demo-alert" role="note"><span aria-hidden="true">ⓘ</span><div><b>Prévia de desenvolvimento.</b> Indicadores, posições, pontuações e gráficos exibidos nesta versão são dados demonstrativos fictícios, usados para testar a interface. Não representam estatísticas oficiais.</div></div></div>
+<section class="section" id="visao"><div class="wrap"><div class="section-head"><div><span class="section-kicker">Visão geral • demonstração</span><h2>Uma visão do campeonato</h2><p>Cards e gráficos preparados para receber a base histórica validada.</p></div></div><div class="metrics"><article class="metric fade-up"><div class="metric-top"><span>Temporadas na interface</span><span class="metric-icon">▦</span></div><div class="metric-value">1959–2025</div><div class="metric-foot">Intervalo de exploração planejado</div></article><article class="metric fade-up delay1"><div class="metric-top"><span>Clubes por temporada</span><span class="metric-icon">♧</span></div><div class="metric-value">20</div><div class="metric-foot">20 participantes por edição na amostra</div></article><article class="metric fade-up delay2"><div class="metric-top"><span>Temporada selecionada</span><span class="metric-icon">◷</span></div><div class="metric-value" id="metricSeason">2025</div><div class="metric-foot">Use os filtros de temporada na área de rankings</div></article><article class="metric fade-up delay3"><div class="metric-top"><span>Campeões históricos</span><span class="metric-icon">♛</span></div><div class="metric-value">Em curadoria</div><div class="metric-foot">Base histórica em organização e validação</div></article></div></div></section>
+<section class="section" id="rankings"><div class="wrap"><div class="section-head"><div><span class="section-kicker">Classificação • demonstrativa</span><h2>Rankings para explorar</h2><p>Módulo visual de demonstração. Os pontos e clubes fictícios abaixo servem apenas para testar o layout; não representam classificação oficial.</p></div></div><div class="grid-2"><article class="panel"><div class="panel-title"><h3>Distribuição de pontos (layout demonstrativo)</h3><small>Top 5 • fictício</small></div><div class="chart-box"><svg aria-label="Gráfico de barras demonstrativo de pontuação" role="img" viewbox="0 0 600 260"><defs><lineargradient id="barGradient" x1="0" x2="1"><stop offset="0" stop-color="#20a978"></stop><stop offset="1" stop-color="#55e0a9"></stop></lineargradient></defs><g stroke="var(--line)" stroke-width="1"><line x1="48" x2="48" y1="30" y2="220"></line><line x1="48" x2="570" y1="220"></line></g><g fill="var(--muted)" font-size="12"><text x="15" y="36">90</text><text x="15" y="96">60</text><text x="15" y="156">30</text><text x="20" y="222">0</text></g><g fill="url(#barGradient)"><rect height="158" rx="8" width="54" x="80" y="62"></rect><rect height="138" rx="8" width="54" x="176" y="82"></rect><rect height="119" rx="8" width="54" x="272" y="101"></rect><rect height="97" rx="8" width="54" x="368" y="123"></rect><rect height="75" rx="8" width="54" x="464" y="145"></rect></g><g fill="var(--muted)" font-size="12" text-anchor="middle"><text x="107" y="242">Clube A</text><text x="203" y="242">Clube B</text><text x="299" y="242">Clube C</text><text x="395" y="242">Clube D</text><text x="491" y="242">Clube E</text></g></svg></div><div class="chart-legend"><span><i class="legend-dot"></i>Pontos fictícios</span><span><i class="legend-dot gold"></i>Visual em teste</span></div></article><article class="panel"><div class="panel-title"><h3>Top 5 da amostra</h3><small>Temporada fictícia</small></div><div class="ranking-list" id="topRanking"><div class="rank-row"><span class="rank-num top">1</span><div><div class="rank-club">Clube A</div><div class="rank-sub">Amostra</div></div><span class="rank-points">78 pts</span></div><div class="rank-row"><span class="rank-num top">2</span><div><div class="rank-club">Clube B</div><div class="rank-sub">Amostra</div></div><span class="rank-points">71 pts</span></div><div class="rank-row"><span class="rank-num">3</span><div><div class="rank-club">Clube C</div><div class="rank-sub">Amostra</div></div><span class="rank-points">65 pts</span></div><div class="rank-row"><span class="rank-num">4</span><div><div class="rank-club">Clube D</div><div class="rank-sub">Amostra</div></div><span class="rank-points">59 pts</span></div><div class="rank-row"><span class="rank-num">5</span><div><div class="rank-club">Clube E</div><div class="rank-sub">Amostra</div></div><span class="rank-points">52 pts</span></div></div></article></div>
+<div class="panel" style="margin-top:16px"><div class="panel-title"><h3>Tabela de exemplo</h3><small>Filtro local funcional</small></div><div class="table-tools"><input aria-label="Buscar clube na tabela" class="field search-field" id="clubSearch" placeholder="Buscar clube na tabela…" type="search"/><select aria-label="Selecionar temporada" class="field" id="seasonSelect"><option value="2025">Temporada demonstrativa 2025</option><option value="2024">Temporada demonstrativa 2024</option><option value="2023">Temporada demonstrativa 2023</option></select></div><div class="table-wrap"><table class="rank-table"><thead><tr><th>#</th><th>Clube</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th></tr></thead><tbody id="rankingBody"></tbody></table></div><p class="metric-foot" style="margin-top:12px">Tabela de demonstração. Posição e números não correspondem a resultados oficiais.</p></div></div></section><section class="section" id="comparador">
+<div class="wrap">
+<div class="section-head">
+<div>
+<span class="section-kicker">Comparação • base demonstrativa</span>
+<h2>Compare a trajetória dos clubes</h2>
+<p>Selecione até quatro clubes e acompanhe as posições finais registradas no recorte de 2021 a 2025.</p>
+</div>
+<span class="data-status" role="status">Base herdada da versão pública • requer validação</span>
+</div>
+<div class="panel compare-panel">
+<div aria-label="Seleção de clubes para comparação" class="compare-toolbar" id="compareSelectors"></div>
+<div aria-live="polite" class="compare-summary" id="compareMetrics"><article class="compare-metric"><small>Flamengo</small><strong>1º melhor lugar</strong><small>Média nas participações: 3.0º • 2025: 1º</small></article><article class="compare-metric"><small>Palmeiras</small><strong>1º melhor lugar</strong><small>Média nas participações: 1.8º • 2025: 2º</small></article><article class="compare-metric"><small>Corinthians</small><strong>4º melhor lugar</strong><small>Média nas participações: 8.4º • 2025: 13º</small></article><article class="compare-metric"><small>São Paulo</small><strong>6º melhor lugar</strong><small>Média nas participações: 9.4º • 2025: 8º</small></article></div>
+<div class="compare-chart-wrap">
+<div class="panel-title">
+<h3>Evolução da posição por temporada</h3>
+<small>1º lugar no topo • até 20º</small>
+</div>
+<svg aria-label="Gráfico demonstrativo de posições finais dos clubes entre 2021 e 2025" class="compare-chart" id="compareChart" role="img" viewbox="0 0 900 390"><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="26.0" y2="26.0"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="30.0">1º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="42.631578947368425" y2="42.631578947368425"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="46.631578947368425">2º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="59.26315789473684" y2="59.26315789473684"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="63.26315789473684">3º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="75.89473684210526" y2="75.89473684210526"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="79.89473684210526">4º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="92.52631578947368" y2="92.52631578947368"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="96.52631578947368">5º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="109.15789473684211" y2="109.15789473684211"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="113.15789473684211">6º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="125.78947368421052" y2="125.78947368421052"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="129.78947368421052">7º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="142.42105263157896" y2="142.42105263157896"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="146.42105263157896">8º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="159.05263157894737" y2="159.05263157894737"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="163.05263157894737">9º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="175.68421052631578" y2="175.68421052631578"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="179.68421052631578">10º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="192.31578947368422" y2="192.31578947368422"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="196.31578947368422">11º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="208.94736842105263" y2="208.94736842105263"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="212.94736842105263">12º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="225.57894736842104" y2="225.57894736842104"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="229.57894736842104">13º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="242.21052631578948" y2="242.21052631578948"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="246.21052631578948">14º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="258.8421052631579" y2="258.8421052631579"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="262.8421052631579">15º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="275.47368421052636" y2="275.47368421052636"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="279.47368421052636">16º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="292.10526315789474" y2="292.10526315789474"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="296.10526315789474">17º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="308.7368421052632" y2="308.7368421052632"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="312.7368421052632">18º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="325.36842105263156" y2="325.36842105263156"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="329.36842105263156">19º</text><line stroke="var(--line)" stroke-width="1" x1="58" x2="876" y1="342.0" y2="342.0"></line><text fill="var(--muted)" font-size="11" text-anchor="end" x="44" y="346.0">20º</text><text fill="var(--muted)" font-size="13" text-anchor="middle" x="58.0" y="375">2021</text><text fill="var(--muted)" font-size="13" text-anchor="middle" x="262.5" y="375">2022</text><text fill="var(--muted)" font-size="13" text-anchor="middle" x="467.0" y="375">2023</text><text fill="var(--muted)" font-size="13" text-anchor="middle" x="671.5" y="375">2024</text><text fill="var(--muted)" font-size="13" text-anchor="middle" x="876.0" y="375">2025</text><polyline fill="none" points="58.0,42.631578947368425 262.5,92.52631578947368 467.0,75.89473684210526 671.5,59.26315789473684 876.0,26.0" stroke="var(--series-1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><circle cx="58.0" cy="42.631578947368425" fill="var(--series-1)" r="5" stroke="var(--panel)" stroke-width="2"><title>Flamengo: 2º em 2021</title></circle><circle cx="262.5" cy="92.52631578947368" fill="var(--series-1)" r="5" stroke="var(--panel)" stroke-width="2"><title>Flamengo: 5º em 2022</title></circle><circle cx="467.0" cy="75.89473684210526" fill="var(--series-1)" r="5" stroke="var(--panel)" stroke-width="2"><title>Flamengo: 4º em 2023</title></circle><circle cx="671.5" cy="59.26315789473684" fill="var(--series-1)" r="5" stroke="var(--panel)" stroke-width="2"><title>Flamengo: 3º em 2024</title></circle><circle cx="876.0" cy="26.0" fill="var(--series-1)" r="5" stroke="var(--panel)" stroke-width="2"><title>Flamengo: 1º em 2025</title></circle><polyline fill="none" points="58.0,59.26315789473684 262.5,26.0 467.0,26.0 671.5,42.631578947368425 876.0,42.631578947368425" stroke="var(--series-2)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><circle cx="58.0" cy="59.26315789473684" fill="var(--series-2)" r="5" stroke="var(--panel)" stroke-width="2"><title>Palmeiras: 3º em 2021</title></circle><circle cx="262.5" cy="26.0" fill="var(--series-2)" r="5" stroke="var(--panel)" stroke-width="2"><title>Palmeiras: 1º em 2022</title></circle><circle cx="467.0" cy="26.0" fill="var(--series-2)" r="5" stroke="var(--panel)" stroke-width="2"><title>Palmeiras: 1º em 2023</title></circle><circle cx="671.5" cy="42.631578947368425" fill="var(--series-2)" r="5" stroke="var(--panel)" stroke-width="2"><title>Palmeiras: 2º em 2024</title></circle><circle cx="876.0" cy="42.631578947368425" fill="var(--series-2)" r="5" stroke="var(--panel)" stroke-width="2"><title>Palmeiras: 2º em 2025</title></circle><polyline fill="none" points="58.0,92.52631578947368 262.5,75.89473684210526 467.0,225.57894736842104 671.5,125.78947368421052 876.0,225.57894736842104" stroke="var(--series-3)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><circle cx="58.0" cy="92.52631578947368" fill="var(--series-3)" r="5" stroke="var(--panel)" stroke-width="2"><title>Corinthians: 5º em 2021</title></circle><circle cx="262.5" cy="75.89473684210526" fill="var(--series-3)" r="5" stroke="var(--panel)" stroke-width="2"><title>Corinthians: 4º em 2022</title></circle><circle cx="467.0" cy="225.57894736842104" fill="var(--series-3)" r="5" stroke="var(--panel)" stroke-width="2"><title>Corinthians: 13º em 2023</title></circle><circle cx="671.5" cy="125.78947368421052" fill="var(--series-3)" r="5" stroke="var(--panel)" stroke-width="2"><title>Corinthians: 7º em 2024</title></circle><circle cx="876.0" cy="225.57894736842104" fill="var(--series-3)" r="5" stroke="var(--panel)" stroke-width="2"><title>Corinthians: 13º em 2025</title></circle><polyline fill="none" points="58.0,225.57894736842104 262.5,159.05263157894737 467.0,192.31578947368422 671.5,109.15789473684211 876.0,142.42105263157896" stroke="var(--series-4)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><circle cx="58.0" cy="225.57894736842104" fill="var(--series-4)" r="5" stroke="var(--panel)" stroke-width="2"><title>São Paulo: 13º em 2021</title></circle><circle cx="262.5" cy="159.05263157894737" fill="var(--series-4)" r="5" stroke="var(--panel)" stroke-width="2"><title>São Paulo: 9º em 2022</title></circle><circle cx="467.0" cy="192.31578947368422" fill="var(--series-4)" r="5" stroke="var(--panel)" stroke-width="2"><title>São Paulo: 11º em 2023</title></circle><circle cx="671.5" cy="109.15789473684211" fill="var(--series-4)" r="5" stroke="var(--panel)" stroke-width="2"><title>São Paulo: 6º em 2024</title></circle><circle cx="876.0" cy="142.42105263157896" fill="var(--series-4)" r="5" stroke="var(--panel)" stroke-width="2"><title>São Paulo: 8º em 2025</title></circle></svg>
+<div aria-label="Legenda dos clubes" class="compare-legend" id="compareLegend"><span><i style="background:var(--series-1)"></i><span>Flamengo</span></span><span><i style="background:var(--series-2)"></i><span>Palmeiras</span></span><span><i style="background:var(--series-3)"></i><span>Corinthians</span></span><span><i style="background:var(--series-4)"></i><span>São Paulo</span></span></div>
+</div>
+<div class="compare-table-block">
+<div class="panel-title">
+<h3>Posições por temporada</h3>
+<small>Traço comparativo, não pontuação</small>
+</div>
+<div class="table-wrap">
+<table class="rank-table compare-table" id="compareTable">
+<caption class="sr-only">Posições finais demonstrativas dos clubes selecionados por temporada</caption>
+<thead><tr><th scope="col">Temporada</th><th scope="col" style="color:#36d399">Flamengo</th><th scope="col" style="color:#f6c453">Palmeiras</th><th scope="col" style="color:#70a9ff">Corinthians</th><th scope="col" style="color:#e58bb3">São Paulo</th></tr></thead>
+<tbody><tr><th scope="row">2021</th><td class="position-cell">2º</td><td class="position-cell">3º</td><td class="position-cell">5º</td><td class="position-cell">13º</td></tr><tr><th scope="row">2022</th><td class="position-cell">5º</td><td class="position-cell">1º</td><td class="position-cell">4º</td><td class="position-cell">9º</td></tr><tr><th scope="row">2023</th><td class="position-cell">4º</td><td class="position-cell">1º</td><td class="position-cell">13º</td><td class="position-cell">11º</td></tr><tr><th scope="row">2024</th><td class="position-cell">3º</td><td class="position-cell">2º</td><td class="position-cell">7º</td><td class="position-cell">6º</td></tr><tr><th scope="row">2025</th><td class="position-cell">1º</td><td class="position-cell">2º</td><td class="position-cell">13º</td><td class="position-cell">8º</td></tr></tbody>
+</table>
+</div>
+</div>
+<div class="champions-block">
+<div class="panel-title"><h3>Campeões listados no recorte público</h3><small>2021–2025 • demonstrativo</small></div>
+<div class="champion-strip">
+<article class="champion-card"><small>2021</small><strong>Atlético-MG</strong></article>
+<article class="champion-card"><small>2022</small><strong>Palmeiras</strong></article>
+<article class="champion-card"><small>2023</small><strong>Palmeiras</strong></article>
+<article class="champion-card"><small>2024</small><strong>Botafogo</strong></article>
+<article class="champion-card"><small>2025</small><strong>Flamengo</strong></article>
+</div>
+<p class="metric-foot">Relação herdada da versão pública e sujeita à conferência em fontes primárias antes de ser considerada definitiva.</p>
+</div><p class="compare-disclaimer"><strong>Importante:</strong> esta amostra foi transcrita da versão pública atual do projeto, que já sinaliza a necessidade de conferência. Os dados não são apresentados como estatísticas oficiais e devem ser validados em fontes primárias antes de qualquer publicação ou uso editorial.</p>
+</div>
+</div>
+</section>
+<section class="section" id="clubes"><div class="wrap"><div class="section-head"><div><span class="section-kicker">Clubes • módulos preparados</span><h2>Clubes em destaque</h2><p>Cards de perfil pensados para histórico, títulos, temporadas e comparativos — sem estatísticas oficiais neste protótipo.</p></div><a class="btn-ghost" href="#rankings">Ver tabela ↗</a></div><div class="club-grid"><article class="club-card fade-up"><div class="club-head"><div class="club-symbol">A</div><div><h3>Clube Aurora</h3><p>Perfil demonstrativo</p></div></div><div class="club-stat"><small>Histórico de temporadas</small><strong>—</strong></div><div class="club-mini"><span style="--w:76%"></span></div></article><article class="club-card fade-up delay1"><div class="club-head"><div class="club-symbol">B</div><div><h3>Clube Boreal</h3><p>Perfil demonstrativo</p></div></div><div class="club-stat"><small>Comparador de clubes</small><strong>↔</strong></div><div class="club-mini"><span style="--w:62%"></span></div></article><article class="club-card fade-up delay2"><div class="club-head"><div class="club-symbol">C</div><div><h3>Clube Horizonte</h3><p>Perfil demonstrativo</p></div></div><div class="club-stat"><small>Curiosidades &amp; recordes</small><strong>+</strong></div><div class="club-mini"><span style="--w:48%"></span></div></article></div></div></section>
+<section class="section" id="historia"><div class="wrap"><div class="section-head"><div><span class="section-kicker">Linha do tempo • estrutura</span><h2>Décadas de futebol</h2><p>Uma navegação histórica por período, com temporadas, formatos e contexto de cada época.</p></div></div><div class="history-grid"><article class="decade"><strong>1959–1969</strong><p>Era inicial e torneios precursores — conteúdo histórico a validar.</p></article><article class="decade"><strong>1970s</strong><p>1971–1975: base organizada. 1976–1980: levantamento e validação em andamento.</p><span class="history-status">Em validação</span></article><article class="decade"><strong>1980s</strong><p>Temporadas e contexto aguardando curadoria.</p></article><article class="decade"><strong>1990s</strong><p>Dados a integrar após revisão documental.</p></article><article class="decade"><strong>2000s</strong><p>História da era dos pontos corridos.</p></article><article class="decade"><strong>2010s</strong><p>Temporadas, clubes e estatísticas.</p></article><article class="decade"><strong>2020s</strong><p>Dados recentes, com fontes e data de atualização.</p></article></div></div></section>
+<section class="section" id="recordes"><div class="wrap"><div class="section-head"><div><span class="section-kicker">Recordes • a preencher</span><h2>Marcas que contam histórias</h2><p>Área pronta para recordes individuais, clubes, séries e curiosidades, após checagem da base.</p></div></div><div class="records"><article class="record"><span class="record-icon">🏆</span><h3>Mais títulos</h3><p>Campo para campeão, contagem e temporadas de conquista.</p><div class="demo-value">Dados pendentes</div></article><article class="record"><span class="record-icon">⚽</span><h3>Artilharia histórica</h3><p>Ranking de goleadores com critérios e fonte.</p><div class="demo-value">Dados pendentes</div></article><article class="record"><span class="record-icon">📈</span><h3>Sequências marcantes</h3><p>Vitórias, invencibilidade, pontuação e séries.</p><div class="demo-value">Dados pendentes</div></article></div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-grid"><div><div class="footer-brand">Brasileirão Stats • V2 Preview 0.3.0</div><div>Ambiente independente de desenvolvimento — site público preservado.</div><div style="margin-top:8px">Dados de demonstração não são oficiais.</div></div><div class="footer-links"><a href="#inicio">Voltar ao topo ↑</a><a href="#rankings">Rankings</a><a href="#historia">História</a><a href="#comparador">Comparador</a></div></div></footer>
+<script>(function(){
+'use strict';
+const root=document.documentElement;
+const themeBtn=document.getElementById('themeToggle');
+const themeIcon=document.getElementById('themeIcon');
+const themeLabel=document.querySelector('.theme-label');
+const themeMeta=document.getElementById('themeColorMeta');
+const menuBtn=document.getElementById('menuToggle');
+const nav=document.getElementById('mainNav');
+const storageKey='brstats-v2-theme';
+const readTheme=()=>{try{return localStorage.getItem(storageKey)}catch(e){return null}};
+const storedTheme=readTheme();
+function setTheme(theme,save){
+  const safeTheme=theme==='light'?'light':'dark';
+  root.setAttribute('data-theme',safeTheme);
+  themeIcon.textContent=safeTheme==='dark'?'☀':'☾';
+  themeLabel.textContent=safeTheme==='dark'?'Tema claro':'Tema escuro';
+  themeBtn.setAttribute('aria-label',safeTheme==='dark'?'Ativar tema claro':'Ativar tema escuro');
+  themeBtn.setAttribute('title',safeTheme==='dark'?'Ativar tema claro':'Ativar tema escuro');
+  if(themeMeta)themeMeta.setAttribute('content',safeTheme==='dark'?'#101a2b':'#f3f6fa');
+  if(save){try{localStorage.setItem(storageKey,safeTheme)}catch(e){}}
+}
+const systemTheme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+setTheme(storedTheme==='light'||storedTheme==='dark'?storedTheme:systemTheme,false);
+if(themeBtn){themeBtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true));}
+if(!storedTheme&&window.matchMedia){
+  const media=window.matchMedia('(prefers-color-scheme: light)');
+  const syncSystem=e=>{if(!readTheme())setTheme(e.matches?'light':'dark',false)};
+  if(media.addEventListener)media.addEventListener('change',syncSystem);
+  else if(media.addListener)media.addListener(syncSystem);
+}
+if(menuBtn&&nav){
+  const closeMenu=()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menu');menuBtn.textContent='☰'};
+  menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menuBtn.textContent=open?'✕':'☰'});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+}
+
+/* Tabela fictícia: apenas demonstração visual, sem valor estatístico. */
+const demoSeasons={
+'2025':[['Clube Aurora',78,38,23,9,6],['Clube Boreal',71,38,21,8,9],['Clube Horizonte',65,38,19,8,11],['Clube Estrela',59,38,17,8,13],['Clube Vale',52,38,15,7,16],['Clube Mar',49,38,14,7,17],['Clube Serra',46,38,13,7,18],['Clube Litoral',43,38,12,7,19]],
+'2024':[['Clube Boreal',75,38,22,9,7],['Clube Aurora',68,38,20,8,10],['Clube Vale',63,38,18,9,11],['Clube Mar',57,38,16,9,13],['Clube Horizonte',53,38,15,8,15],['Clube Litoral',48,38,13,9,16],['Clube Estrela',44,38,12,8,18],['Clube Serra',41,38,11,8,19]],
+'2023':[['Clube Horizonte',76,38,22,10,6],['Clube Estrela',69,38,20,9,9],['Clube Aurora',62,38,18,8,12],['Clube Boreal',58,38,17,7,14],['Clube Mar',54,38,15,9,14],['Clube Serra',49,38,14,7,17],['Clube Vale',45,38,12,9,17],['Clube Litoral',40,38,10,10,18]]
+};
+const rankingBody=document.getElementById('rankingBody');
+const search=document.getElementById('clubSearch');
+const seasonSelect=document.getElementById('seasonSelect');
+const metricSeason=document.getElementById('metricSeason');
+function renderDemoTable(){
+  if(!rankingBody||!search||!seasonSelect)return;
+  const rows=demoSeasons[seasonSelect.value]||[];
+  const query=search.value.trim().toLocaleLowerCase('pt-BR');
+  const filtered=rows.filter(row=>row[0].toLocaleLowerCase('pt-BR').includes(query));
+  if(metricSeason)metricSeason.textContent=seasonSelect.value;
+  rankingBody.innerHTML=filtered.map((row,index)=>`<tr><td>${index+1}</td><td><span class="club-badge">${row[0].slice(6,7)}</span>${row[0]}</td><td class="points">${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td><td>${row[5]}</td></tr>`).join('');
+  if(!filtered.length)rankingBody.innerHTML='<tr><td colspan="7" class="empty">Nenhum clube encontrado. Tente outro termo.</td></tr>';
+}
+if(search)search.addEventListener('input',renderDemoTable);
+if(seasonSelect)seasonSelect.addEventListener('change',renderDemoTable);
+renderDemoTable();
+
+/* Recorte demonstrativo transcrito da versão pública atual; validar antes de publicar. */
+const comparisonSeasons=[2021,2022,2023,2024,2025];
+const comparisonStandings={
+2021:['Atlético-MG','Flamengo','Palmeiras','Fortaleza','Corinthians','RB Bragantino','Fluminense','América-MG','Atlético-GO','Santos','Ceará','Internacional','São Paulo','Athletico-PR','Cuiabá','Juventude','Grêmio','Bahia','Sport','Chapecoense'],
+2022:['Palmeiras','Internacional','Fluminense','Corinthians','Flamengo','Athletico-PR','Atlético-MG','Fortaleza','São Paulo','América-MG','Botafogo','Santos','Goiás','RB Bragantino','Coritiba','Cuiabá','Ceará','Atlético-GO','Avaí','Juventude'],
+2023:['Palmeiras','Grêmio','Atlético-MG','Flamengo','Botafogo','RB Bragantino','Fluminense','Athletico-PR','Internacional','Fortaleza','São Paulo','Cuiabá','Corinthians','Cruzeiro','Vasco','Bahia','Santos','Goiás','Coritiba','América-MG'],
+2024:['Botafogo','Palmeiras','Flamengo','Fortaleza','Internacional','São Paulo','Corinthians','Bahia','Cruzeiro','Vasco','Vitória','Atlético-MG','Fluminense','Grêmio','Juventude','RB Bragantino','Athletico-PR','Criciúma','Atlético-GO','Cuiabá'],
+2025:['Flamengo','Palmeiras','Cruzeiro','Mirassol','Fluminense','Botafogo','Bahia','São Paulo','Grêmio','RB Bragantino','Atlético-MG','Santos','Corinthians','Vasco','Vitória','Internacional','Ceará','Fortaleza','Juventude','Sport']
+};
+const comparisonClubs=[...new Set(Object.values(comparisonStandings).flat())].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+const comparisonColors=['var(--series-1)','var(--series-2)','var(--series-3)','var(--series-4)'];
+const selectedClubs=['Flamengo','Palmeiras','Corinthians','São Paulo'];
+const selectorRoot=document.getElementById('compareSelectors');
+const metricsRoot=document.getElementById('compareMetrics');
+const chartRoot=document.getElementById('compareChart');
+const legendRoot=document.getElementById('compareLegend');
+const tableRoot=document.getElementById('compareTable');
+const svgNS='http://www.w3.org/2000/svg';
+const getPosition=(year,club)=>{const index=(comparisonStandings[year]||[]).indexOf(club);return index<0?null:index+1};
+function svgNode(tag,attrs,text){const node=document.createElementNS(svgNS,tag);Object.entries(attrs||{}).forEach(([key,value])=>node.setAttribute(key,String(value)));if(text!==undefined)node.textContent=text;return node}
+function renderSelectors(){
+  if(!selectorRoot)return;
+  selectorRoot.replaceChildren();
+  selectedClubs.forEach((club,index)=>{
+    const field=document.createElement('div');field.className='compare-field';
+    const label=document.createElement('label');label.setAttribute('for',`compareClub${index+1}`);label.textContent=`Clube ${index+1}`;
+    const select=document.createElement('select');select.id=`compareClub${index+1}`;select.setAttribute('aria-label',`Selecionar clube ${index+1}`);
+    const empty=document.createElement('option');empty.value='';empty.textContent='Não comparar';select.appendChild(empty);
+    comparisonClubs.forEach(name=>{
+      const option=document.createElement('option');option.value=name;option.textContent=name;
+      if(name===club)option.selected=true;
+      if(name!==club&&selectedClubs.includes(name))option.disabled=true;
+      select.appendChild(option);
+    });
+    select.addEventListener('change',()=>{selectedClubs[index]=select.value||null;renderComparison()});
+    field.append(label,select);selectorRoot.appendChild(field);
+  });
+}
+function renderMetrics(){
+  if(!metricsRoot)return;
+  metricsRoot.replaceChildren();
+  const active=selectedClubs.map((club,index)=>({club,index})).filter(item=>item.club);
+  if(!active.length){const p=document.createElement('p');p.className='empty';p.textContent='Selecione pelo menos um clube para visualizar o comparativo.';metricsRoot.appendChild(p);return}
+  active.forEach(({club,index})=>{
+    const positions=comparisonSeasons.map(year=>getPosition(year,club)).filter(value=>value!==null);
+    const best=positions.length?Math.min(...positions):null;
+    const average=positions.length?(positions.reduce((sum,value)=>sum+value,0)/positions.length).toFixed(1):'—';
+    const last=getPosition(2025,club);
+    const card=document.createElement('article');card.className='compare-metric';
+    const name=document.createElement('small');name.innerHTML=`<i class="club-color" style="background:${comparisonColors[index]}"></i>${club}`;
+    const value=document.createElement('strong');value.textContent=best===null?'Sem dados':`${best}º melhor lugar`;
+    const detail=document.createElement('small');detail.textContent=`Média nas participações: ${average}º • 2025: ${last===null?'—':last+'º'}`;
+    card.append(name,value,detail);metricsRoot.appendChild(card);
+  });
+}
+function renderChart(){
+  if(!chartRoot)return;
+  chartRoot.replaceChildren();
+  const active=selectedClubs.map((club,index)=>({club,index})).filter(item=>item.club);
+  if(!active.length){chartRoot.appendChild(svgNode('text',{x:450,y:190,'text-anchor':'middle',fill:'var(--muted)','font-size':16},'Selecione clubes para exibir o gráfico'));return}
+  const W=900,H=390,L=58,R=24,T=26,B=48,plotW=W-L-R,plotH=H-T-B;
+  const x=index=>L+index*(plotW/(comparisonSeasons.length-1));
+  const y=position=>T+(position-1)*(plotH/19);
+  for(let position=1;position<=20;position++){
+    const yy=y(position);
+    chartRoot.appendChild(svgNode('line',{x1:L,y1:yy,x2:W-R,y2:yy,stroke:'var(--line)','stroke-width':1}));
+    chartRoot.appendChild(svgNode('text',{x:L-14,y:yy+4,'text-anchor':'end',fill:'var(--muted)','font-size':11},`${position}º`));
+  }
+  comparisonSeasons.forEach((year,index)=>chartRoot.appendChild(svgNode('text',{x:x(index),y:H-15,'text-anchor':'middle',fill:'var(--muted)','font-size':13},String(year))));
+  active.forEach(({club,index})=>{
+    let segment=[];
+    const flushSegment=()=>{
+      if(segment.length>1)chartRoot.appendChild(svgNode('polyline',{points:segment.map(point=>`${point.x},${y(point.position)}`).join(' '),fill:'none',stroke:comparisonColors[index],'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      segment=[];
+    };
+    comparisonSeasons.forEach((year,seasonIndex)=>{
+      const position=getPosition(year,club);
+      if(position===null){flushSegment();return;}
+      const point={year,position,x:x(seasonIndex)};segment.push(point);
+      const circle=svgNode('circle',{cx:point.x,cy:y(point.position),r:5,fill:comparisonColors[index],stroke:'var(--panel)','stroke-width':2});
+      circle.appendChild(svgNode('title',{},`${club}: ${point.position}º em ${point.year}`));
+      chartRoot.appendChild(circle);
+    });
+    flushSegment();
+  });
+}
+function renderLegend(){
+  if(!legendRoot)return;
+  legendRoot.replaceChildren();
+  selectedClubs.forEach((club,index)=>{if(!club)return;const item=document.createElement('span');const dot=document.createElement('i');dot.style.background=comparisonColors[index];const label=document.createElement('span');label.textContent=club;item.append(dot,label);legendRoot.appendChild(item)});
+}
+function renderCompareTable(){
+  if(!tableRoot)return;
+  const active=selectedClubs.map((club,index)=>({club,index})).filter(item=>item.club);
+  const thead=document.createElement('thead');const headRow=document.createElement('tr');
+  ['Temporada',...active.map(item=>item.club)].forEach((label,index)=>{const th=document.createElement('th');th.scope='col';th.textContent=label;if(index>0)th.style.color=comparisonColors[active[index-1].index];headRow.appendChild(th)});thead.appendChild(headRow);
+  const tbody=document.createElement('tbody');
+  if(!active.length){const row=document.createElement('tr');const cell=document.createElement('td');cell.colSpan=1;cell.className='empty';cell.textContent='Selecione clubes para comparar.';row.appendChild(cell);tbody.appendChild(row)}
+  else comparisonSeasons.forEach(year=>{const row=document.createElement('tr');const seasonCell=document.createElement('th');seasonCell.scope='row';seasonCell.textContent=year;row.appendChild(seasonCell);active.forEach(({club})=>{const cell=document.createElement('td');const position=getPosition(year,club);cell.className='position-cell';cell.textContent=position===null?'—':`${position}º`;row.appendChild(cell)});tbody.appendChild(row)});
+  tableRoot.replaceChildren(thead,tbody);
+}
+function renderComparison(){renderSelectors();renderMetrics();renderChart();renderLegend();renderCompareTable()}
+renderComparison();
+
+const anchors=[...document.querySelectorAll('.nav a')];
+if('IntersectionObserver' in window){
+  const sections=['inicio','rankings','comparador','clubes','historia','recordes'].map(id=>document.getElementById(id)).filter(Boolean);
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)anchors.forEach(anchor=>anchor.classList.toggle('active',anchor.hash==='#'+entry.target.id))}),{rootMargin:'-25% 0px -60% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+})();</script>
+</body>
+</html>
